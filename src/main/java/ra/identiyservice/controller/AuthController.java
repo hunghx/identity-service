@@ -6,7 +6,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.*;
 import ra.identiyservice.dto.request.AuthRequest;
+import ra.identiyservice.dto.request.RefreshTokenRequest;
 import ra.identiyservice.dto.response.AuthResponse;
+import ra.identiyservice.dto.response.JwtResponse;
 import ra.identiyservice.service.AuthService;
 
 @RestController
@@ -23,7 +25,11 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest request) {
-            AuthResponse response = authService.login(request);
+            JwtResponse response = authService.login(request);
             return ResponseEntity.ok(response);
+    }
+    @PostMapping("/refresh")
+    public ResponseEntity<JwtResponse> handleRefreshToken(@RequestBody RefreshTokenRequest request){
+        return ResponseEntity.ok(authService.refreshToken(request));
     }
 }

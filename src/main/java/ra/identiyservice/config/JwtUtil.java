@@ -30,15 +30,21 @@ public class JwtUtil {
         Map<String, Object> claims = new HashMap<>();
         // Đưa Role vào payload của JWT để Gateway có thể đọc được
         claims.put("role", role);
-        return createToken(claims, userName);
+        return createToken(claims, userName, expiredTime);
+    }
+ public String generateRefreshToken(String userName, String role) {
+        Map<String, Object> claims = new HashMap<>();
+        // Đưa Role vào payload của JWT để Gateway có thể đọc được
+        claims.put("role", role);
+        return createToken(claims, userName, expiredTime*7);
     }
 
-    private String createToken(Map<String, Object> claims, String userName) {
+    private String createToken(Map<String, Object> claims, String userName, long time) {
         return Jwts.builder()
                 .claims(claims)
                 .subject(userName)
                 .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + expiredTime))
+                .expiration(new Date(System.currentTimeMillis() + time))
                 .signWith(getSignKey(), Jwts.SIG.HS256)
                 .compact();
     }
